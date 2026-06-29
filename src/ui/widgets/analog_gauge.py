@@ -63,6 +63,8 @@ class AnalogGauge(ctk.CTkFrame):
 
             if self.max_val <= self.min_val: self.max_val = self.min_val + 1
 
+            display_value = value
+
             if value < self.min_val: value = self.min_val
             if value > self.max_val: value = self.max_val
 
@@ -75,10 +77,10 @@ class AnalogGauge(ctk.CTkFrame):
 
             self.canvas.itemconfigure(self.active_arc, extent=angle, outline=color)
 
-            if isinstance(value, float) and abs(value) < 10:
-                text_str = f"{value:.1f}"
+            if isinstance(display_value, float) and abs(display_value) < 10:
+                text_str = f"{display_value:.1f}"
             else:
-                text_str = str(int(value))
+                text_str = str(int(display_value))
 
             self.canvas.itemconfigure(self.text_val, text=text_str, fill=color)
         except Exception:

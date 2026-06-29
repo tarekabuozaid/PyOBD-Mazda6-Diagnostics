@@ -302,7 +302,8 @@ class DashboardApp(ctk.CTk):
 
                 pro_keys = [k for k, src in self.sensor_sources.items() if src != "Standard"]
 
-                critical_standards = ["RPM", "SPEED", "COOLANT_TEMP", "CONTROL_MODULE_VOLTAGE", "FUEL_LEVEL"]
+                critical_standards = ["RPM", "SPEED", "COOLANT_TEMP", "CONTROL_MODULE_VOLTAGE", "FUEL_LEVEL",
+                                      "SHORT_FUEL_TRIM_1", "LONG_FUEL_TRIM_1", "O2_B1S1", "O2_B1S2", "INTAKE_TEMP"]
 
                 for cmd, state in self.sensor_state.items():
 

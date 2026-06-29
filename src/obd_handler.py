@@ -4,6 +4,7 @@ from obd.utils import bytes_to_int
 import random
 import time
 import re
+import math
 
 class OBDHandler:
     def __init__(self, simulation=False, log_callback=None):
@@ -317,8 +318,27 @@ class OBDHandler:
         if name == 'SPEED': return random.randint(0, 120)
         if name == 'RPM': return 800 + random.randint(0, 500)
 
+        if name == 'COOLANT_TEMP':
+            # Simulate a warm-up curve: ~20C cold start rising toward ~92C so the
+            # Cold-vs-Warm logger can be exercised in Demo Mode within a couple minutes.
+            elapsed = time.time() - self.sim_start_time
+            temp = 20 + 72 * (1 - math.exp(-elapsed / 45.0))
+            return int(min(temp, 95))
+
+        if name == 'LONG_FUEL_TRIM_1':
+            # Mimic the user's rich-running car: LTFT parked well below 0.
+            return round(random.uniform(-16.0, -12.0), 2)
+        if name == 'SHORT_FUEL_TRIM_1':
+            return round(random.uniform(-8.0, 4.0), 2)
+        if name == 'O2_B1S1':
+            # Upstream narrowband sensor oscillates rapidly across its full range.
+            return round(random.uniform(0.1, 0.9), 3)
+        if name == 'O2_B1S2':
+            # Downstream sensor (post-cat) sits steadier when the cat is healthy.
+            return round(random.uniform(0.55, 0.75), 3)
+
         ranges = {
-            'COOLANT_TEMP': (80, 105), 'CONTROL_MODULE_VOLTAGE': (13.8, 14.4),
+            'CONTROL_MODULE_VOLTAGE': (13.8, 14.4),
             'ENGINE_LOAD': (15, 80), 'THROTTLE_POS': (0, 100),
             'INTAKE_TEMP': (20, 50), 'MAF': (2, 50)
         }

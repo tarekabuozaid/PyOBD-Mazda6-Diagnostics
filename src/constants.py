@@ -33,6 +33,22 @@ STANDARD_SENSORS = {
         "Intake Air Temp", "°C", False, False, 80,
         "Intake Air Temperature (IAT): The temperature of air entering the engine. Cooler air makes more power."
     ),
+    "SHORT_FUEL_TRIM_1": (
+        "Short Fuel Trim", "%", True, True, 25,
+        "Short Term Fuel Trim (STFT) Bank 1: The instantaneous correction the ECU applies to fuel delivery. Swings quickly around 0%. Sustained negative values mean the ECU is removing fuel to fight a rich condition."
+    ),
+    "LONG_FUEL_TRIM_1": (
+        "Long Fuel Trim", "%", True, True, 25,
+        "Long Term Fuel Trim (LTFT) Bank 1: The learned, slow-moving fuel correction. Should stay within +/-10%. A persistent negative value (e.g. -14%) means the engine runs rich and the ECU is compensating (linked to P0172)."
+    ),
+    "O2_B1S1": (
+        "O2 Upstream", "V", True, False, 1.0,
+        "Upstream Oxygen Sensor voltage (pre-catalyst, Bank 1 Sensor 1). On a healthy narrowband sensor this oscillates rapidly between ~0.1V and ~0.9V as the ECU trims fuel."
+    ),
+    "O2_B1S2": (
+        "O2 Downstream", "V", True, False, 1.0,
+        "Downstream Oxygen Sensor voltage (post-catalyst, Bank 1 Sensor 2). Should be fairly steady around 0.6-0.8V if the catalytic converter is healthy. If it mirrors the upstream sensor, the cat may be failing (linked to P0420)."
+    ),
     "MAF": (
         "MAF Air Flow", "g/s", False, False, 200,
         "Mass Air Flow: The exact weight of air entering the engine. Used to calculate fuel injection."
@@ -61,6 +77,9 @@ HIGH_PRIORITY_SENSORS = [
     "THROTTLE_POS",
     "ENGINE_LOAD",
     "CONTROL_MODULE_VOLTAGE",
+    "SHORT_FUEL_TRIM_1",
+    "LONG_FUEL_TRIM_1",
+    "O2_B1S1",
 
     "BMW_BOOST_PRESSURE",
     "BMW_RAIL_PRESSURE",
